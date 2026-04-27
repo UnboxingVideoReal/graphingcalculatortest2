@@ -14,7 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace graphingcalculatortest2
+namespace boxMos_Graph
 {
     public class Main : Game
     {
@@ -34,6 +34,7 @@ namespace graphingcalculatortest2
 
         public List<Vector2> pointss;
         public bool runningFunction = false;
+        public static bool errorcaught = false;
 
         private bool stillShowIt = false;
         private string presse;
@@ -115,120 +116,128 @@ namespace graphingcalculatortest2
 
                 if (start == 0 || start >= 30)
                 {
-                    written = /*"System.Math.Pow(x, 2)"*/written;
-                    presse = pressedKeys[0].ToString().ToLower().Replace("d0", "0").Replace("d1", "1").Replace("d2", "2").Replace("d3", "3").Replace("d4", "4").Replace("d5", "5").Replace("d6", "6").Replace("d7", "7").Replace("d8", "8").Replace("d9", "9").Replace("space", " ").Replace("oemcomma", ",").Replace("oemperiod", ".").Replace("oemquestion", "/").Replace("oemsemicolon", ";").Replace("oemquotes", "'").Replace("oemplus", "=").Replace("oemminus", "-").Replace("oemopenbrackets", "[").Replace("oemclosebrackets", "]").Replace("oempipe", "\\").Replace("oemtilde", "`").Replace("tab", "\t");
-
-                    
-                    if (previousKey == Keys.LeftShift || previousKey == Keys.RightShift)
+                    if (errorcaught == true)
                     {
-                        shiftUpper = true;
-                        switch (presse)
-                        {
-                            case "1":
-                                presse = "!";
-                                break;
-                            case "2":
-                                presse = "@";
-                                break;
-                            case "3":
-                                presse = "#";
-                                break;
-                            case "4":
-                                presse = "$";
-                                break;
-                            case "5":
-                                presse = "%";
-                                break;
-                            case "6":
-                                presse = "^";
-                                break;
-                            case "7":
-                                presse = "&";
-                                break;
-                            case "8":
-                                presse = "*";
-                                break;
-                            case "9":
-                                presse = "(";
-                                break;
-                            case "0":
-                                presse = ")";
-                                break;
-                            case "-":
-                                presse = "_";
-                                break;
-                            case "=":
-                                presse = "+";
-                                break;
-                            case "'":
-                                presse = "\"";
-                                break;
-                            case ",":
-                                presse = "<";
-                                break;
-                            case ".":
-                                presse = ">";
-                                break;
-                            case "/":
-                                presse = "?";
-                                break;
-                        }
+                        written = "";
+                        errorcaught = false;
                     }
                     else
                     {
-                        shiftUpper = false;
-                    }
-                    switch (presse)
-                    {
-                        case "enter":
-                            if (written.StartsWith("zoom = ") || written.StartsWith("zoom="))
-                            {
-                                float wawa = 0;
-                                float.TryParse(written.Substring(written.LastIndexOf("=") + 1), out wawa);
-                                zoom = wawa;
-                            }
-                            else
-                            {
-                                runningFunction = true;
-                                stillShowIt = false;
-                            }
-                            break;
-                        case "back":
-                            if (written.Length >= 1)
-                            {
-                                written = written.Remove(written.Length - 1, 1);
+                        written = /*"System.Math.Pow(x, 2)"*/written;
+                        presse = pressedKeys[0].ToString().ToLower().Replace("d0", "0").Replace("d1", "1").Replace("d2", "2").Replace("d3", "3").Replace("d4", "4").Replace("d5", "5").Replace("d6", "6").Replace("d7", "7").Replace("d8", "8").Replace("d9", "9").Replace("space", " ").Replace("oemcomma", ",").Replace("oemperiod", ".").Replace("oemquestion", "/").Replace("oemsemicolon", ";").Replace("oemquotes", "'").Replace("oemplus", "=").Replace("oemminus", "-").Replace("oemopenbrackets", "[").Replace("oemclosebrackets", "]").Replace("oempipe", "\\").Replace("oemtilde", "`").Replace("tab", "\t");
 
-                            }
-                            break;
-                        case "capslock":
-                            break;
-                        case "left":
-                            whereisthecamera.X += 2;
-                            break;
-                        case "right":
-                            whereisthecamera.X -= 2;
-                            break;
-                        case "up":
-                            whereisthecamera.Y += 2;
-                            break;
-                        case "down":
-                            whereisthecamera.Y -= 2;
-                            break;
 
-                    }
-                    if (presse != "capslock" && presse != "back" && presse != "enter" && presse != "rightshift" && presse != "leftshift" && presse != "leftcontrol" && presse != "rightcontrol" && presse != "left" && presse != "right" && presse != "up" && presse != "down")
-                    {
-                        if (capslock || shiftUpper)
+                        if (previousKey == Keys.LeftShift || previousKey == Keys.RightShift)
                         {
-                            written = written + presse.ToUpper();
+                            shiftUpper = true;
+                            switch (presse)
+                            {
+                                case "1":
+                                    presse = "!";
+                                    break;
+                                case "2":
+                                    presse = "@";
+                                    break;
+                                case "3":
+                                    presse = "#";
+                                    break;
+                                case "4":
+                                    presse = "$";
+                                    break;
+                                case "5":
+                                    presse = "%";
+                                    break;
+                                case "6":
+                                    presse = "^";
+                                    break;
+                                case "7":
+                                    presse = "&";
+                                    break;
+                                case "8":
+                                    presse = "*";
+                                    break;
+                                case "9":
+                                    presse = "(";
+                                    break;
+                                case "0":
+                                    presse = ")";
+                                    break;
+                                case "-":
+                                    presse = "_";
+                                    break;
+                                case "=":
+                                    presse = "+";
+                                    break;
+                                case "'":
+                                    presse = "\"";
+                                    break;
+                                case ",":
+                                    presse = "<";
+                                    break;
+                                case ".":
+                                    presse = ">";
+                                    break;
+                                case "/":
+                                    presse = "?";
+                                    break;
+                            }
                         }
                         else
                         {
-                            written = written + presse.ToLower();
+                            shiftUpper = false;
                         }
-                    }
+                        switch (presse)
+                        {
+                            case "enter":
+                                if (written.StartsWith("zoom = ") || written.StartsWith("zoom="))
+                                {
+                                    float wawa = 0;
+                                    float.TryParse(written.Substring(written.LastIndexOf("=") + 1), out wawa);
+                                    zoom = wawa;
+                                }
+                                else
+                                {
+                                    runningFunction = true;
+                                    stillShowIt = false;
+                                }
+                                break;
+                            case "back":
+                                if (written.Length >= 1)
+                                {
+                                    written = written.Remove(written.Length - 1, 1);
 
-                    start += 1;
+                                }
+                                break;
+                            case "capslock":
+                                break;
+                            case "left":
+                                whereisthecamera.X += 2;
+                                break;
+                            case "right":
+                                whereisthecamera.X -= 2;
+                                break;
+                            case "up":
+                                whereisthecamera.Y += 2;
+                                break;
+                            case "down":
+                                whereisthecamera.Y -= 2;
+                                break;
+
+                        }
+                        if (presse != "capslock" && presse != "back" && presse != "enter" && presse != "rightshift" && presse != "leftshift" && presse != "leftcontrol" && presse != "rightcontrol" && presse != "left" && presse != "right" && presse != "up" && presse != "down")
+                        {
+                            if (capslock || shiftUpper)
+                            {
+                                written = written + presse.ToUpper();
+                            }
+                            else
+                            {
+                                written = written + presse.ToLower();
+                            }
+                        }
+
+                        start += 1;
+                    }
                 }
                 else
                 {
@@ -281,6 +290,7 @@ namespace graphingcalculatortest2
                 var f = await CSharpScript.EvaluateAsync<Func<double, double>>("x => x");
                 yea = new Calculate(f).points;
                 Main.written = ex.ToString();
+                errorcaught = true;
             }
             //}
 
@@ -291,7 +301,7 @@ namespace graphingcalculatortest2
         {
             GraphicsDevice.Clear(Color.White);
             _spriteBatch.Begin();
-            _spriteBatch.DrawString(font, $"zoom = {zoom}f", new Vector2(10, (Height * 2) - 30), Color.Black);
+            _spriteBatch.DrawString(font, $"zoom = {zoom}", new Vector2(10, (Height * 2) - 30), Color.Black);
 
             bool yea = ((int)(gameTime.TotalGameTime.TotalSeconds / 1)) % 2 == 0;
             if (yea)

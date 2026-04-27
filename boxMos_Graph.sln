@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8 d17.14
+VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "graphingcalculatortest2", "graphingcalculatortest2.csproj", "{D03EB6B2-0C34-4DB4-91E2-D6635F07B46B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "boxMos_Graph", "boxMos_Graph.csproj", "{D03EB6B2-0C34-4DB4-91E2-D6635F07B46B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

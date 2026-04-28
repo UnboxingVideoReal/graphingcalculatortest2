@@ -267,32 +267,20 @@ namespace boxMos_Graph
         public static async Task<List<Vector2>> FunctionToVectors(string written)
         {
             var wawa = ShortcutFunction(written);
-            //var tree = CSharpSyntaxTree.ParseText("x => " + wawa + ";");
-            //var compi = 
             List<Vector2> yea = new List<Vector2>();
-            //if (tree.GetDiagnostics().Any())
-            //{
-            //    var f = await CSharpScript.EvaluateAsync<Func<double, double>>("x => x");
-            //    yea = new Calculate(f).points;
-            //    var errorlist = tree.GetDiagnostics().ToList();
-            //    Main.written = errorlist[errorlist.FindIndex(s => s.Severity == DiagnosticSeverity.Error)].ToString();
-            //}
-            //else
-            //{
             try
             {
                 var f = await CSharpScript.EvaluateAsync<Func<double, double>>("x => " + wawa);
-                yea = new Calculate(f).points;
+                yea = Calculate.CreateTable(f);
 
             }
             catch (Exception ex)
             {
                 var f = await CSharpScript.EvaluateAsync<Func<double, double>>("x => x");
-                yea = new Calculate(f).points;
+                yea = Calculate.CreateTable(f);
                 Main.written = ex.ToString();
                 errorcaught = true;
             }
-            //}
 
             return yea;
         }
@@ -345,8 +333,8 @@ namespace boxMos_Graph
                         posY2 = -pointss[i + 1].Y * zoom + Height + cameraY;
                         pos1 = new Vector2(posX1, posY1);
                         pos2 = new Vector2(posX2, posY2);
-                        distanceBetween = Vector2.Distance(new Vector2(posX1, posY1), new Vector2(posX2, posY2)); // distance between current point and next point
-                        angle = (float)(Math.Atan2(pos2.Y - pos1.Y, pos2.X - pos1.X)/* - Math.Atan2(pos2.Y, pos2.X)*/); // find angle between current point and next point
+                        distanceBetween = Vector2.Distance(new Vector2(posX1, posY1), new Vector2(posX2, posY2)); 
+                        angle = (float)(Math.Atan2(pos2.Y - pos1.Y, pos2.X - pos1.X));
                         _spriteBatch.Draw(pixelTexture, new Vector2(posX1, posY1 ), null, Color.Red, angle, Vector2.Zero, new Vector2(distanceBetween, 2), SpriteEffects.None, 0f);
                     }
                 }

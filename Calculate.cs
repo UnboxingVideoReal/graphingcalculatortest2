@@ -7,20 +7,27 @@ using Microsoft.Xna.Framework;
 
 namespace boxMos_Graph
 {
-    public class Calculate
+    public static class Calculate
     {
-        public List<Vector2> points = new List<Vector2>();
 
-        public Calculate(Func<double, double> f)
+        public static List<Vector2> CreateTable(Func<double, double> f)
         {
+            List<Vector2> points = new List<Vector2>();
+
             double x = -500;
             double y = 0;
             for (int i = -500; i < 500; i++)
             {
                 x = i;
                 y = f(i);
-                points.Add(new Vector2((float)x, (float)y));
+                if (!double.IsNaN(y))
+                {
+                    points.Add(new Vector2((float)x, (float)y));
+
+                }
             }
+
+            return points;
         }
     }
 }
